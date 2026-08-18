@@ -1,0 +1,98 @@
+import { useState } from "react"; // 1. Added useState import
+import { cn } from "@/lib/utils";
+
+const skills = [
+  // CAD
+  { name: "SolidWorks", level: 80, category: "CAD" },
+  { name: "OnShape", level: 70, category: "CAD" },
+
+  // Mech design+analysis
+  { name: "SolidWorks Simulation (FEA)", level: 75, category: "Mechanical Design/Analysis" },
+  { name: "Tolerance Analysis", level: 85, category: "Mechanical Design/Analysis" },
+  { name: "Engineering Drawing", level: 70, category: "Mechanical Design/Analysis" },
+
+  // Fabrication
+  { name: "3D Printing", level: 90, category: "Fabrication/Prototyping" },
+  { name: "Machining", level: 85, category: "Fabrication/Prototyping" },
+  { name: "Soldering/Wiring", level: 75, category: "Fabrication/Prototyping" },
+  { name: "Rapid Prototyping", level: 70, category: "Fabrication/Prototyping" },
+  { name: "Power Tools", level: 90, category: "Fabrication/Prototyping" },
+
+  // Programming
+  { name: "Python", level: 60, category: "Programming" },
+  { name: "R", level: 55, category: "Programming" },
+  { name: "C++", level: 50, category: "Programming" },
+
+  // Misc
+  { name: "Microsoft Suite (Excel, Word, Powerpoint)", level: 90, category: "Misc" },
+  { name: "Engineering Equation Solver (EES)", level: 85, category: "Misc" },
+];
+
+const categories = [
+  "all",
+  "CAD",
+  "Mechanical Design/Analysis",
+  "Fabrication/Prototyping",
+  "Programming",
+  "Misc",
+];
+
+export const SkillsSection = () => {
+  const [activeCategory, setActiveCategory] = useState("all");
+
+  // 2. Fixed parameter naming: (skill) => ...
+  const filteredSkills = skills.filter(
+    (skill) => activeCategory === "all" || skill.category === activeCategory
+  );
+
+  return (
+    <section id="skills" className="py-24 px-4 relative bg-secondary/30">
+      <div className="container mx-auto max-w-5xl">
+        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
+          My <span className="text-primary">Skills</span>
+        </h2>
+
+        {/* Category Filter Buttons */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)} // 3. Fixed onClick inside button tag
+              className={cn(
+                "px-5 py-2 rounded-full transition-colors duration-300 capitalize cursor-pointer",
+                activeCategory === category
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary/70 text-foreground hover:bg-secondary" // 4. Fixed hover typo
+              )}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {/* Skills Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredSkills.map((skill) => (
+            <div key={skill.name} className="bg-card p-6 rounded-lg shadow-xs card-hover">
+              <div className="text-left mb-4">
+                <h3 className="font-semibold text-lg">{skill.name}</h3>
+              </div>
+
+              {/* Progress Bar */}
+              <div className="w-full bg-secondary/50 rounded-full overflow-hidden h-2">
+                <div
+                  className="bg-primary h-2 rounded-full origin-left transition-all duration-500"
+                  style={{ width: `${skill.level}%` }}
+                />
+              </div>
+
+              <div className="text-right mt-1">
+                <span className="text-sm text-muted-foreground">{skill.level}%</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
