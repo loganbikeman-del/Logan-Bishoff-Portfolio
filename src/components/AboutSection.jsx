@@ -29,7 +29,7 @@ export const AboutSection = () => {
                 Get In Touch
               </a>
               <a
-                href="public\Logan Bishoff Resume.pdf"
+                href="/projects/Logan%20Bishoff%20Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300 text-center font-medium"
@@ -49,7 +49,7 @@ export const AboutSection = () => {
                 <div className="text-left">
                   <h4 className="font-semibold text-lg">Engineering & Software</h4>
                   <p className="text-muted-foreground text-sm mt-1">
-                    Applying CAD, FEA, and other engineering tools to create practical solutions to real-world problems..
+                    Applying CAD, FEA, and other engineering tools to create practical solutions to real-world problems.
                   </p>
                 </div>
               </div>
@@ -77,7 +77,7 @@ export const AboutSection = () => {
                 <div className="text-left">
                   <h4 className="font-semibold text-lg">Project Leadership</h4>
                   <p className="text-muted-foreground text-sm mt-1">
-                    Collaborated with and helped lead multiple project teams, guiding them from concept development to successful project completion..
+                    Collaborated with and helped lead multiple project teams, guiding them from concept development to successful project completion.
                   </p>
                 </div>
               </div>
