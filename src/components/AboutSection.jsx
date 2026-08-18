@@ -29,7 +29,7 @@ export const AboutSection = () => {
                 Get In Touch
               </a>
               <a
-                href="src\assets\Logan Bishoff Resume.pdf"
+                href="public\Logan Bishoff Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300 text-center font-medium"
