@@ -66,7 +66,10 @@ export const ProjectDetailPage = () => {
           <div className="bg-card p-6 rounded-xl border border-border/50 h-fit space-y-3 shadow-xs">
             <h3 className="font-semibold text-base mb-2">Technical Specifications</h3>
             {project.specifications.map((spec) => (
-              <div key={spec.label} className="border-b border-border/30 pb-2">
+              <div
+                key={spec.label}
+                className="border-b border-border/30 pb-2 last:border-none last:pb-0"
+              >
                 <span className="text-xs text-muted-foreground block">{spec.label}</span>
                 <span className="font-semibold text-sm">{spec.value}</span>
               </div>
@@ -165,6 +168,58 @@ export const ProjectDetailPage = () => {
         })}
       </div>
 
+      {/* Optional Performance Comparison Table */}
+      {project.comparisonTable &&
+        project.comparisonTable.headers &&
+        project.comparisonTable.rows && (
+          <div className="mt-16 pt-12 border-t border-border/40">
+            <h2 className="text-2xl font-bold text-center mb-6">
+              {project.comparisonTable.title}
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-border/50 bg-card shadow-xs">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-border/50 bg-muted/40">
+                    {project.comparisonTable.headers.map((header, idx) => (
+                      <th
+                        key={header}
+                        className={`py-3.5 px-5 font-semibold text-foreground ${
+                          idx > 0 ? "text-center" : ""
+                        }`}
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {project.comparisonTable.rows.map((row, rowIndex) => (
+                    <tr
+                      key={rowIndex}
+                      className="border-b border-border/30 last:border-none hover:bg-muted/20 transition-colors"
+                    >
+                      {row.map((cell, cellIndex) => (
+                        <td
+                          key={cellIndex}
+                          className={`py-3.5 px-5 ${
+                            cellIndex === 0
+                              ? "font-medium text-foreground"
+                              : cellIndex === row.length - 1
+                              ? "text-center font-semibold text-primary"
+                              : "text-center text-muted-foreground"
+                          }`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
       {/* Full-Screen Lightbox Modal */}
       {selectedImage && (
         <div
@@ -195,7 +250,9 @@ export const ProjectDetailPage = () => {
                 {selectedImage.caption}
               </p>
             )}
-            <p className="mt-2 text-xs text-white/50">Press ESC or click outside to close</p>
+            <p className="mt-2 text-xs text-white/50">
+              Press ESC or click outside to close
+            </p>
           </div>
         </div>
       )}

@@ -12,13 +12,13 @@ export const ProjectsSection = () => {
           Recent engineering designs and technical prototypes.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projectsData.map((project) => (
             <div
               key={project.slug}
               className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col"
             >
-              {/* Clickable Image Container -> Navigates to /projects/crane-project */}
+              {/* Clickable Image Container -> Navigates to /projects/:slug */}
               <Link
                 to={`/projects/${project.slug}`}
                 className="relative h-56 overflow-hidden bg-secondary/20 block cursor-pointer"
